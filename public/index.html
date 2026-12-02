@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>浮島公園</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <script src="libraries/p5.min.js"></script>
+    <script src="libraries/p5.sound.min.js"></script>
+    <script src="scene.js"></script>
+  </head>
+  <body>
+    <main class="hud" aria-label="場景說明">
+      <p class="eyebrow">A LITTLE ISLAND PARK</p>
+      <h1>浮島公園</h1>
+      <p class="hint">點擊平台移動角色・滾輪縮放・左鍵拖曳旋轉視角（上下調整俯視）</p>
+    </main>
+    <aside class="player-panel" aria-label="玩家角色設定">
+      <div class="panel-heading">
+        <h2>角色設定</h2>
+        <button id="close-player-panel" class="panel-close" type="button" aria-label="關閉角色設定">×</button>
+      </div>
+      <form id="player-form">
+        <label class="field-label" for="player-nickname">玩家暱稱</label>
+        <input id="player-nickname" name="nickname" type="text" maxlength="16" value="小島旅人" autocomplete="off">
+        <div class="color-fields">
+          <label for="player-shirt">上衣顏色<input id="player-shirt" name="shirtColor" type="color" value="#e8785d"></label>
+          <label for="player-hair">頭髮顏色<input id="player-hair" name="hairColor" type="color" value="#59443c"></label>
+        </div>
+        <label class="toggle-field"><input id="player-hat" name="hat" type="checkbox">戴帽子</label>
+        <label class="toggle-field"><input id="player-backpack" name="backpack" type="checkbox">背背包</label>
+        <label class="toggle-field"><input id="player-pet" name="pet" type="checkbox">帶著寵物</label>
+        <button type="submit">套用角色設定</button>
+      </form>
+      <p class="panel-hint">走進集章圓圈，回答一題數學選擇題。</p>
+    </aside>
+    <button id="open-player-panel" class="player-panel-toggle" type="button" hidden>角色設定</button>
+    <section id="quiz-panel" class="quiz-panel" aria-labelledby="quiz-question" hidden>
+      <p id="quiz-location" class="quiz-location"></p>
+      <h2 id="quiz-question"></h2>
+      <div id="quiz-options" class="quiz-options" role="group" aria-label="數學題目選項"></div>
+      <p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p>
+      <button id="quiz-continue" class="quiz-continue" type="button" hidden>答對了，繼續探索</button>
+    </section>
+    <script src="sketch.js"></script>
+  </body>
+</html>
